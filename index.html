@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Tug of War!</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  
+  <div id="screen-intro" class="screen active">
+    <div class="intro-bg">
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+      <div class="grass-strip"></div>
+    </div>
+
+    <div class="intro-content">
+      <div class="game-logo">
+        <span class="logo-math">MATH</span>
+        <span class="logo-tug">TUG OF WAR</span>
+        <div class="logo-rope-deco">
+          <div class="logo-char left-char">🧒</div>
+          <div class="logo-rope-line"></div>
+          <div class="logo-char right-char">👧</div>
+        </div>
+      </div>
+
+      <div class="grade-picker">
+        <p class="picker-label">Choose your grade level:</p>
+        <div class="grade-grid" id="gradeGrid">
+          <button class="grade-tile" data-level="k">
+            <span class="grade-emoji">🌱</span>
+            <span class="grade-name">Kinder</span>
+          </button>
+          <button class="grade-tile" data-level="1">
+            <span class="grade-emoji">✏️</span>
+            <span class="grade-name">Grade 1</span>
+          </button>
+          <button class="grade-tile" data-level="2">
+            <span class="grade-emoji">🌟</span>
+            <span class="grade-name">Grade 2</span>
+          </button>
+          <button class="grade-tile" data-level="3">
+            <span class="grade-emoji">🔥</span>
+            <span class="grade-name">Grade 3</span>
+          </button>
+          <button class="grade-tile" data-level="4">
+            <span class="grade-emoji">💥</span>
+            <span class="grade-name">Grade 4</span>
+          </button>
+          <button class="grade-tile" data-level="5">
+            <span class="grade-emoji">🚀</span>
+            <span class="grade-name">Grade 5</span>
+          </button>
+          <button class="grade-tile" data-level="6">
+            <span class="grade-emoji">🧪</span>
+            <span class="grade-name">Grade 6</span>
+          </button>
+          <button class="grade-tile" data-level="7">
+            <span class="grade-emoji">🧠</span>
+            <span class="grade-name">Grade 7</span>
+          </button>
+          <button class="grade-tile" data-level="8">
+            <span class="grade-emoji">🎓</span>
+            <span class="grade-name">Grade 8</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn-start" id="btnStart" disabled>Let's Play! 🎮</button>
+
+      <div class="how-to-play">
+        <p>Answer math questions to pull the rope to your side!</p>
+        <p>First team to pull the flag past the center — wins!</p>
+      </div>
+    </div>
+  </div>
+  
+  <div id="screen-game" class="screen">
+    
+    <div class="game-header">
+      <div class="team-info red-team">
+        <div class="team-avatar red-avatar">🔴</div>
+        <div class="team-details">
+          <div class="team-label">Team Red</div>
+          <div class="team-score" id="scoreRed">0</div>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="round-display">Round <span id="roundNum">1</span> / 10</div>
+        <div class="grade-display" id="gradeDisplay">Grade K</div>
+        <button class="btn-home" id="btnHome">🏠</button>
+      </div>
+
+      <div class="team-info blue-team">
+        <div class="team-details right-align">
+          <div class="team-label">Team Blue</div>
+          <div class="team-score" id="scoreBlue">0</div>
+        </div>
+        <div class="team-avatar blue-avatar">🔵</div>
+      </div>
+    </div>
+    
+    <div class="arena">
+      <div class="arena-bg">
+        <div class="cloud cloud-a"></div>
+        <div class="cloud cloud-b"></div>
+      </div>
+      
+      <div class="tug-scene">
+        
+        <div class="pullers red-pullers" id="redPullers">
+          <div class="puller puller-3" id="rp3">🧒</div>
+          <div class="puller puller-2" id="rp2">👦</div>
+          <div class="puller puller-1" id="rp1">🧑</div>
+        </div>
+        
+        <div class="rope-container">
+          <div class="rope" id="rope">
+            <div class="rope-segment seg-1"></div>
+            <div class="rope-segment seg-2"></div>
+            <div class="rope-segment seg-3"></div>
+            <div class="rope-segment seg-4"></div>
+            <div class="rope-segment seg-5"></div>
+            <div class="rope-segment seg-6"></div>
+            <div class="rope-segment seg-7"></div>
+            <div class="rope-segment seg-8"></div>
+          </div>
+          
+          <div class="center-flag" id="centerFlag">
+            <div class="flag-pole"></div>
+            <div class="flag-cloth" id="flagCloth">🏁</div>
+          </div>
+          
+          <div class="win-zone left-zone"></div>
+          <div class="win-zone right-zone"></div>
+        </div>
+
+        
+        <div class="pullers blue-pullers" id="bluePullers">
+          <div class="puller puller-1" id="bp1">👧</div>
+          <div class="puller puller-2" id="bp2">👧</div>
+          <div class="puller puller-3" id="bp3">👧</div>
+        </div>
+      </div>
+
+      
+      <div class="ground">
+        <div class="ground-line" id="groundLine"></div>
+        <div class="center-marker"></div>
+      </div>
+    </div>
+
+    
+    <div class="turn-banner" id="turnBanner">
+      <div class="turn-banner-inner red-banner">
+        <span class="turn-icon">🔴</span>
+        <span class="turn-text" id="turnText">Team Red's Turn!</span>
+        <span class="turn-icon">🔴</span>
+      </div>
+    </div>
+
+    
+    <div class="question-area">
+      <div class="question-box" id="questionBox">
+        <div class="question-tag">Solve this! 🤔</div>
+        <div class="question-display" id="questionDisplay">?</div>
+      </div>
+
+      
+      <div class="choices-grid" id="choicesGrid">
+        <button class="choice-btn" data-idx="0"></button>
+        <button class="choice-btn" data-idx="1"></button>
+        <button class="choice-btn" data-idx="2"></button>
+        <button class="choice-btn" data-idx="3"></button>
+      </div>
+      
+      <div class="feedback-bar" id="feedbackBar">
+        <div class="feedback-content" id="feedbackContent"></div>
+      </div>
+
+      <button class="btn-next" id="btnNext" style="display:none;">Next Question ➜</button>
+    </div>
+
+    
+    <div class="streak-bar">
+      <div class="streak-item" id="streakRed">
+        <span>🔴 Streak:</span>
+        <span class="streak-count" id="streakCountRed">0</span>
+        <span class="streak-flames" id="flamesRed"></span>
+      </div>
+      <div class="streak-item" id="streakBlue">
+        <span>🔵 Streak:</span>
+        <span class="streak-count" id="streakCountBlue">0</span>
+        <span class="streak-flames" id="flamesBlue"></span>
+      </div>
+    </div>
+
+  </div>
+
+  
+  <div id="screen-win" class="screen">
+    <div class="win-bg">
+      <div class="confetti-container" id="confettiContainer"></div>
+    </div>
+    <div class="win-content">
+      <div class="trophy-display">🏆</div>
+      <div class="win-title" id="winTitle">Team Red Wins!</div>
+      <div class="win-subtitle" id="winSubtitle">Amazing job!</div>
+      <div class="final-scores">
+        <div class="final-score-card red-card">
+          <div class="fs-label">Team Red</div>
+          <div class="fs-score" id="finalRed">0</div>
+          <div class="fs-tag">correct</div>
+        </div>
+        <div class="vs-divider">VS</div>
+        <div class="final-score-card blue-card">
+          <div class="fs-label">Team Blue</div>
+          <div class="fs-score" id="finalBlue">0</div>
+          <div class="fs-tag">correct</div>
+        </div>
+      </div>
+      <button class="btn-play-again" id="btnPlayAgain">Play Again! 🎮</button>
+      <button class="btn-change-grade" id="btnChangeGrade">Change Grade 🎓</button>
+    </div>
+  </div>
+
+  
+  <script src="game.js"></script>
+</body>
+</html>
